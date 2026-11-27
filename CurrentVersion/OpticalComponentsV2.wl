@@ -8,6 +8,9 @@ OpticalTransform::usage = "OpticalTransform[position,rotation] rotates about the
 OpticalDirection::usage = "OpticalDirection[rotation] is the rotated +X optical axis.";
 PlacedGraphics::usage = "PlacedGraphics[primitives,position,rotation] transforms local Graphics3D primitives.";
 OpticalComponent::usage = "OpticalComponent[type,options] creates an element using standardized Position and Rotation options.";
+NiceBlue::usage = "Legacy optics palette blue for schematic embellishments.";
+MexGreen::usage = "Legacy optics palette green for schematic embellishments.";
+Pantone199::usage = "Legacy optics palette red for schematic embellishments.";
 PLATE::usage = "Standardized PLATE component. Accepts legacy positional arguments or string options.";
 PRISM::usage = "Standardized PRISM component. Accepts legacy positional arguments or string options.";
 PRISM2::usage = "Standardized PRISM2 component. Accepts legacy positional arguments or string options.";
@@ -38,12 +41,17 @@ CCD::usage = "Standardized CCD component. Accepts legacy positional arguments or
 SimpleCCD::usage = "Standardized SimpleCCD component. Accepts legacy positional arguments or string options.";
 WFS::usage = "Standardized WFS component. Accepts legacy positional arguments or string options.";
 DefM::usage = "Standardized DefM component. Accepts legacy positional arguments or string options.";
+VerticalSample::usage = "A centered vertical sample plate with standard Position and Rotation.";
+BeamBlocker::usage = "An opaque beam-stop block with standard Position and Rotation.";
 Begin["`Private`"];
 $OpticalAxisHeight=0.5;
 h[]:=$OpticalAxisHeight;
 niceBlue=RGBColor[2/5,178/255,1];
 babyBlue=RGBColor[102/255,178/255,1];
 steel=RGBColor[210/255,210/255,210/255];
+OpticsSetupsV2`NiceBlue=niceBlue;
+OpticsSetupsV2`MexGreen=RGBColor[0,104/255,71/255];
+OpticsSetupsV2`Pantone199=RGBColor[227/255,56/255,109/255];
 
 OpticalRotationMatrix::invalid="Rotation must be a numeric yaw or a numeric {yaw,pitch,roll}; received `1`.";
 OpticalTransform::invalid="Position must be a numeric three-vector; received `1`.";
@@ -87,7 +95,8 @@ colorFor[type_]:=Switch[type,
  "QWP",Darker[Green],"HWP",babyBlue,"PhasePlate",Orange,
  "Polarizer",niceBlue,"Iris",Cyan,"Slit",RGBColor[0,0.6,0.6],
  "SLM",Darker[Gray],"CCD"|"SimpleCCD",Darker[niceBlue],
- "WFS",Orange,"DefM",Cyan,"OpticalTable",steel,_,Gray];
+ "WFS",Orange,"DefM",Cyan,"VerticalSample",babyBlue,"BeamBlocker",Darker[Gray],
+ "OpticalTable",steel,_,Gray];
 
 Options[OpticalComponent]={
  "Position"->{0,0,0},"Rotation"->0,"Dimensions"->{1,1,1},
@@ -143,6 +152,10 @@ OpticalComponent[type_String,opts:OptionsPattern[]]:=
        Table[{0,0.3 Cos[t],h[]+0.3 Sin[t]},{t,0,2 Pi,Pi/32}],0.08]},
   "GlassSlide",
     {col,Opacity[op],block[{0.12,1,0.8}]},
+  "VerticalSample",
+    {col,Opacity[op],block[{0.08,1,0.9}]},
+  "BeamBlocker",
+    {col,Opacity[1],block[{0.35,0.8,0.8}]},
   "Slit",
     {col,Opacity[1],
       Cuboid[{-0.1,-0.5,h[]-0.5},{0.1,-0.07,h[]+0.5}],
@@ -280,6 +293,14 @@ Options[AsphericLens22]=Options[OpticalComponent];
 AsphericLens22[opts:OptionsPattern[]]:=OpticalComponent["AsphericLens22",opts];
 AsphericLens22[p:{_,_,_},radius_]:=
  OpticalComponent["AsphericLens22","Position"->p,"Radius"->radius];
+Options[VerticalSample]=Options[OpticalComponent];
+VerticalSample[opts:OptionsPattern[]]:=OpticalComponent["VerticalSample",opts];
+VerticalSample[p:{_,_,_},yaw_:0]:=
+ OpticalComponent["VerticalSample","Position"->p,"Rotation"->yaw];
+Options[BeamBlocker]=Options[OpticalComponent];
+BeamBlocker[opts:OptionsPattern[]]:=OpticalComponent["BeamBlocker",opts];
+BeamBlocker[p:{_,_,_},yaw_:0]:=
+ OpticalComponent["BeamBlocker","Position"->p,"Rotation"->yaw];
 Options[OpticalTable]=Options[OpticalComponent];
 OpticalTable[opts:OptionsPattern[]]:=OpticalComponent["OpticalTable",opts];
 OpticalTable[size:{_,_},thickness_:-0.2]:=
