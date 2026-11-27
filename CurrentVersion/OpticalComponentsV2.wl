@@ -283,12 +283,14 @@ SLM[p:{_,_,_},hologram_,yaw_:0]:=
  OpticalComponent["SLM","Position"->p,"Rotation"->yaw,"Hologram"->hologram];
 Options[AsphericLens]=Options[OpticalComponent];
 AsphericLens[opts:OptionsPattern[]]:=OpticalComponent["AsphericLens",opts];
+AsphericLens[p:{_,_,_},rot:{_,_,_}]:=
+ OpticalComponent["AsphericLens","Position"->p,"Rotation"->rot];
 AsphericLens[p:{_,_,_},c_:-0.2,k_:0.2,op_:0.7]:=
  OpticalComponent["AsphericLens","Position"->p,"Curvature"->c,"Conic"->k,"Opacity"->op];
 Options[AsphericLens2]=Options[OpticalComponent];
 AsphericLens2[opts:OptionsPattern[]]:=OpticalComponent["AsphericLens2",opts];
-AsphericLens2[p:{_,_,_},radius_]:=
- OpticalComponent["AsphericLens2","Position"->p,"Radius"->radius];
+AsphericLens2[p:{_,_,_},radius_,rot_:0]:=
+ OpticalComponent["AsphericLens2","Position"->p,"Radius"->radius,"Rotation"->rot];
 Options[AsphericLens22]=Options[OpticalComponent];
 AsphericLens22[opts:OptionsPattern[]]:=OpticalComponent["AsphericLens22",opts];
 AsphericLens22[p:{_,_,_},radius_]:=
