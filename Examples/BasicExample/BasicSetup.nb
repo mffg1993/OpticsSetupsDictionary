@@ -5,19 +5,9 @@
 
 (* CreatedBy='Mathematica 13.2' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       158,          7]
-NotebookDataLength[   1983753,      32915]
-NotebookOptionsPosition[   1983012,      32895]
-NotebookOutlinePosition[   1983405,      32911]
-CellTagsIndexPosition[   1983362,      32908]
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
+Cell["V2 migration: components now use a common table-footpoint Position and yaw/pitch/roll rotations. Existing beam paths were preserved. Execute the inputs to refresh old cached graphics.", "Text"],
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
@@ -31,7 +21,7 @@ Cell[BoxData[
      RowBox[{"NotebookDirectory", "[", "]"}]}], ";"}], "\[IndentingNewLine]", 
    
    RowBox[{
-   "<<", "\"\<OpticalElementDictionary-March2026.m\>\""}]}]}]], "Input",
+   "<<", "\"\<../../CurrentVersion/OpticalComponentsV2.wl\>\""}]}]}]], "Input",
  InitializationCell->True,
  CellChangeTimes->{{3.9005915134537344`*^9, 3.9005915162243605`*^9}, 
    3.9824355777458067`*^9},
@@ -142,13 +132,13 @@ Cell[BoxData[{
           "]"}]}], "}"}]}], "}"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
  RowBox[{"Show", "[", "\[IndentingNewLine]", 
   RowBox[{
-   RowBox[{"LaserCyl", "[", 
+   RowBox[{"OpticsSetupsV2`LaserCyl", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"0", ",", "0", ",", "0"}], "}"}], ",", "0"}], "]"}], ",", 
    RowBox[{"(*", 
     RowBox[{"Red", " ", "Laser"}], "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"M", "[", 
+   RowBox[{"OpticsSetupsV2`M", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"8", ",", "0", ",", "0"}], "}"}], ",", 
@@ -156,7 +146,7 @@ Cell[BoxData[{
    RowBox[{"(*", 
     RowBox[{"Mirror", " ", "to", " ", "the", " ", "Beam", " ", "splitter"}], 
     "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"BS", "[", 
+   RowBox[{"OpticsSetupsV2`BS", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"8", ",", 
@@ -165,32 +155,32 @@ Cell[BoxData[{
    RowBox[{"(*", 
     RowBox[{"Beam", " ", "Splitter", " ", "in", " ", "the", " ", "AO"}], 
     "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"Lens", "[", 
+   RowBox[{"OpticsSetupsV2`Lens", "[", 
     RowBox[{"{", 
      RowBox[{"6", ",", 
       RowBox[{"-", "6"}], ",", "0"}], "}"}], "]"}], ",", "            ", 
    RowBox[{"(*", 
     RowBox[{"Telescope", " ", "of", " ", "the", " ", "AO"}], "*)"}], 
    "\[IndentingNewLine]", 
-   RowBox[{"Lens", "[", 
+   RowBox[{"OpticsSetupsV2`Lens", "[", 
     RowBox[{"{", 
      RowBox[{"2", ",", 
       RowBox[{"-", "6"}], ",", "0"}], "}"}], "]"}], ",", 
    "\[IndentingNewLine]", 
-   RowBox[{"WFS", "[", 
+   RowBox[{"OpticsSetupsV2`WFS", "[", 
     RowBox[{"{", 
      RowBox[{
       RowBox[{"-", "1"}], ",", 
       RowBox[{"-", "6"}], ",", "0"}], "}"}], "]"}], ",", "            ", 
    RowBox[{"(*", " ", "ALPAO", " ", "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"WFS", "[", 
+   RowBox[{"OpticsSetupsV2`WFS", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"12", ",", 
        RowBox[{"-", "10"}], ",", "0"}], "}"}], ",", "\[Pi]"}], "]"}], ",", 
    "    ", 
    RowBox[{"(*", " ", "ThorLabs", "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"M", "[", 
+   RowBox[{"OpticsSetupsV2`M", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"7.8", ",", 
@@ -199,20 +189,20 @@ Cell[BoxData[{
    RowBox[{"(*", 
     RowBox[{"Mirror", " ", "for", " ", "the", " ", "ThorLabs", " ", "WFS"}], 
     "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"DefM", "[", 
+   RowBox[{"OpticsSetupsV2`DefM", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"11", ",", 
        RowBox[{"-", "6"}], ",", "0"}], "}"}], ",", "\[Pi]"}], "]"}], ",", " ", 
    RowBox[{"(*", 
     RowBox[{"Deformable", " ", "mirror"}], "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"Lens", "[", 
+   RowBox[{"OpticsSetupsV2`Lens", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"9", ",", 
        RowBox[{"-", "10"}], ",", "0"}], "}"}], ",", "0"}], "]"}], ",", 
    "       ", "\[IndentingNewLine]", 
-   RowBox[{"Pol", "[", 
+   RowBox[{"OpticsSetupsV2`Pol", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"10", ",", 
@@ -222,7 +212,7 @@ Cell[BoxData[{
    "\[IndentingNewLine]", 
    RowBox[{"(*", 
     RowBox[{"OAM", " ", "Elements"}], "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"LaserCyl", "[", 
+   RowBox[{"OpticsSetupsV2`LaserCyl", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{
@@ -231,7 +221,7 @@ Cell[BoxData[{
      RowBox[{"\[Pi]", "/", "2"}]}], "]"}], ",", "   ", 
    RowBox[{"(*", 
     RowBox[{"Blue", " ", "Source"}], "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"SLM", "[", 
+   RowBox[{"OpticsSetupsV2`SLM", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{
@@ -242,7 +232,7 @@ Cell[BoxData[{
    RowBox[{"(*", 
     RowBox[{"SLM", " ", "Place", " ", "holder"}], "*)"}], 
    "\[IndentingNewLine]", 
-   RowBox[{"Lens", "[", 
+   RowBox[{"OpticsSetupsV2`Lens", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{
@@ -251,17 +241,17 @@ Cell[BoxData[{
    RowBox[{"(*", 
     RowBox[{"4", "f", " ", "system", " ", "for", " ", "the", " ", "SLM"}], 
     "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"Iris", "[", 
+   RowBox[{"OpticsSetupsV2`Iris", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"0", ",", "3", ",", "0"}], "}"}], ",", 
      RowBox[{"\[Pi]", "/", "2"}]}], "]"}], ",", "\[IndentingNewLine]", 
-   RowBox[{"Lens", "[", 
+   RowBox[{"OpticsSetupsV2`Lens", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"1", ",", "3", ",", "0"}], "}"}], ",", "0"}], "]"}], ",", 
    "\[IndentingNewLine]", 
-   RowBox[{"Lens", "[", 
+   RowBox[{"OpticsSetupsV2`Lens", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"3", ",", "3", ",", "0"}], "}"}], ",", "0"}], "]"}], ",", 
@@ -271,47 +261,47 @@ Cell[BoxData[{
     "Lens", " ", "that", " ", "couples", " ", "to", " ", "the", " ", 
      "mafnification", " ", "system", " ", "of", " ", "the", " ", "red", " ", 
      "source"}], "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"QW", "[", 
+   RowBox[{"OpticsSetupsV2`QW", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"4", ",", "1.5", ",", "0"}], "}"}], ",", 
      RowBox[{"\[Pi]", "/", "2"}]}], "]"}], ",", "                    ", 
    RowBox[{"(*", "  ", "*)"}], "\[IndentingNewLine]", 
-   RowBox[{"BS", "[", 
+   RowBox[{"OpticsSetupsV2`BS", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"4", ",", "0", ",", "0"}], "}"}], ",", "0"}], "]"}], ",", 
    "\[IndentingNewLine]", 
-   RowBox[{"M", "[", 
+   RowBox[{"OpticsSetupsV2`M", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"3.9", ",", "3", ",", "0"}], "}"}], ",", 
      RowBox[{"\[Pi]", "/", "4"}]}], "]"}], ",", "\[IndentingNewLine]", 
-   RowBox[{"BS", "[", 
+   RowBox[{"OpticsSetupsV2`BS", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"3", ",", 
        RowBox[{"-", "6"}], ",", "0"}], "}"}], ",", 
      RowBox[{"\[Pi]", "/", "2"}]}], "]"}], ",", "\[IndentingNewLine]", 
-   RowBox[{"QW", "[", 
+   RowBox[{"OpticsSetupsV2`QW", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"3", ",", 
        RowBox[{"-", "8"}], ",", "0"}], "}"}], ",", 
      RowBox[{"\[Pi]", "/", "2"}]}], "]"}], ",", "\[IndentingNewLine]", 
-   RowBox[{"Lens", "[", 
+   RowBox[{"OpticsSetupsV2`Lens", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"8", ",", 
        RowBox[{"-", "8"}], ",", "0"}], "}"}], ",", 
      RowBox[{"\[Pi]", "/", "2"}]}], "]"}], ",", "\[IndentingNewLine]", 
-   RowBox[{"Lens", "[", 
+   RowBox[{"OpticsSetupsV2`Lens", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"3", ",", 
        RowBox[{"-", "10"}], ",", "0"}], "}"}], ",", 
      RowBox[{"\[Pi]", "/", "2"}]}], "]"}], ",", "\[IndentingNewLine]", 
-   RowBox[{"SLM", "[", 
+   RowBox[{"OpticsSetupsV2`SLM", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"3", ",", 
@@ -321,13 +311,13 @@ Cell[BoxData[{
    RowBox[{"(*", 
     RowBox[{"SLM", " ", "Place", " ", "holder"}], "*)"}], 
    "\[IndentingNewLine]", 
-   RowBox[{"Lens", "[", 
+   RowBox[{"OpticsSetupsV2`Lens", "[", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{"1", ",", 
        RowBox[{"-", "11"}], ",", "0"}], "}"}], ",", "0"}], "]"}], ",", 
    "\[IndentingNewLine]", 
-   RowBox[{"CCD", "[", 
+   RowBox[{"OpticsSetupsV2`CCD", "[", 
     RowBox[{"{", 
      RowBox[{
       RowBox[{"-", "1"}], ",", 
