@@ -1,6 +1,6 @@
 # Optical component conventions — experimental V2
 
-This branch adds an **opt-in** Wolfram Language package, `OpticalComponentsV2.wl`. Existing `OpticalElementDictionary-March2026.m` and `.wl` files, and the notebooks, are left untouched so old figure layouts do not silently change.
+This branch adds an **opt-in** Wolfram Language package, `OpticalComponentsV2.wl`. Existing `OpticalElementDictionary-March2026.m` and `.wl` files remain untouched. The three notebooks in `Examples/` have been migrated on this branch; their original versions remain on `main`.
 
 ## Shared coordinate system
 
