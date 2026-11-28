@@ -69,7 +69,7 @@ The path for a hologram is resolved from the Mathematica working directory, as i
 
 ## Coverage
 
-The V2 package includes circular and rectangular primitives; laser sources; mirror, beamsplitter, lens, aspheric surface, quarter-/half-wave plates, phase plate, polarizer, iris, glass slide and slit; SLM; X/Y/Z/XY and rotation stages; CCD, WFS and deformable-mirror device shapes; and an optical table.
+The V2 package includes circular and rectangular primitives; laser sources; mirror, beamsplitter, lens, aspheric surface, quarter-/half-wave plates, phase plate, polarizer, iris, glass slide and slit; SLM; X/Y/Z/XY and rotation stages; CCD, WFS and deformable-mirror device shapes; plus the `VerticalSample` and `BeamBlocker` used in the linear-measurement notebook; and an optical table.
 
 All these use the **same** placement routine, including sub-objects such as front-facing camera rings, SLM displays, aperture frames, stage arrows, and XY-stage handles. Their local geometry is translated and rotated *as a single assembly*.
 
@@ -92,3 +92,7 @@ TestReport["Tests/StandardizedComponents.wlt"]
 ```
 
 The tests cover rotation order, optical-center pivoting, translations, consistent output types, and a basic range of components. Visual review remains important because the project produces publication illustrations.
+
+## Migrated notebook examples
+
+All three notebooks in `Examples/` have been migrated on this branch; see [Examples/README.md](../Examples/README.md) for the file links and before/after migration details. The original saved notebook outputs and PDF previews remain cached from the old geometry until regenerated in Mathematica. The waveguide-writing example uses explicit rotations about the optical center for vertical propagation.
