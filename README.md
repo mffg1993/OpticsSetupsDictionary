@@ -47,7 +47,7 @@ Ferrer, M. OpticsSetupsDictionary, Wolfram Language library for optics figures. 
 
 ## Standardized components (experimental V2)
 
-A new opt-in component package provides consistent positioning and three-axis rotations without changing the legacy notebooks:
+A new opt-in component package provides consistent positioning and three-axis rotations. The three examples on this branch use V2; their original versions remain on `main`:
 
 - [OpticalComponentsV2.wl](CurrentVersion/OpticalComponentsV2.wl) — unified 3D placement API and component shapes.
 - [Coordinate system, usage and migration notes](CurrentVersion/STANDARDIZATION.md).
