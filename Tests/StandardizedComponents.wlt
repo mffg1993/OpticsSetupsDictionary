@@ -47,7 +47,8 @@ VerificationTest[
     OpticsSetupsV2`OpticalComponent[#, "Position"->{0,0,0},"Rotation"->{0,0,0}]
    ]===Graphics3D& /@ {
     "Mirror","Beamsplitter","Lens","QWP","HWP","Polarizer","Iris",
-    "Slit","GlassSlide","LaserCyl","CCD","RotStage","PRISM"
+    "Slit","GlassSlide","LaserCyl","CCD","RotStage","PRISM",
+    "VerticalSample","BeamBlocker"
    }),
   True,
   TestID -> "cross-component-graphics-output"
